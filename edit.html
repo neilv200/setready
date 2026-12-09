@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://okquucijqhzljxwrjwyh.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edit your crew profile · Set Ready</title>
+<meta name="theme-color" content="#2A1747">
+<link rel="icon" href="icon.png">
+<style>
+:root{--slate:#2A1747;--bg:#F5F3FA;--surface:#fff;--surface-2:#F8F6FC;--ink:#1B1530;--muted:#655C78;--line:#E3DDEF;
+  --purple:#6B3FC4;--purple-soft:#ECE4FA;--accent:#14B8A6;--accent-ink:#0B6E63;--accent-soft:#D6F3EF;--good:#1F8A5B;--good-soft:#DDF3E8;--danger:#B42318;
+  --f-display:"Barlow Condensed","Roboto Condensed","Arial Narrow","Helvetica Neue Condensed",system-ui,sans-serif;--f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#140D22;--surface:#1E1530;--surface-2:#251B3A;--ink:#F1EDF8;--muted:#A79DBC;--line:#352A4C;
+  --purple:#A788F0;--purple-soft:#2D2148;--accent:#2DD4BF;--accent-ink:#5EEAD4;--accent-soft:#0F3A36;--good:#46C48A;--good-soft:#163527;--danger:#F97066;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+header{background:var(--slate);color:#fff}
+.stripe{height:8px;background:repeating-linear-gradient(135deg,#fff 0 10px,var(--slate) 10px 20px)}
+.hin{max-width:760px;margin:0 auto;padding:22px 16px 26px}
+.brand{font-family:var(--f-display);font-weight:800;font-size:26px;letter-spacing:.03em;text-transform:uppercase}
+.brand b{color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(32px,6vw,46px);line-height:1;margin:14px 0 8px;text-transform:uppercase}
+h2{font-family:var(--f-display);font-weight:800;font-size:24px;margin:0;text-transform:uppercase;letter-spacing:.02em}
+.lede{color:#D9D1EA;max-width:600px;margin:0}
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px;min-width:0}
+input,select,textarea{font:inherit;font-weight:400;width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:16px}
+textarea{resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400}
+.check input{width:20px;height:20px;flex:none;margin-top:1px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 18px;background:var(--purple);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.6;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)} .small{font-size:13.5px} p{margin:0}
+.err{color:var(--danger);font-weight:600}
+.ok{color:var(--good);font-weight:600}
+.code{font-family:var(--f-display);font-size:30px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+details summary{cursor:pointer;color:var(--purple);font-weight:600}
+details p{margin-top:8px}
+a{color:var(--purple);font-weight:600}
+footer{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="stripe"></div><div class="hin">
+  <div class="brand">Set Ready <b>Foundation</b></div>
+  <h1>Edit your crew profile</h1>
+  <p class="lede">Update your Set Ready crew directory profile from a computer.</p>
+</div></header>
+<main>
+  <section class="card" id="start">
+    <h2>Type your code</h2>
+    <p>In the Set Ready app, open <b>Toolkit › Crew directory › Edit my profile</b> and tap <b>Get a code</b> under Edit on a computer. Type the 8-letter code here.</p>
+    <form id="codeForm" class="row" autocomplete="off">
+      <input id="code" class="code" maxlength="9" placeholder="ABCD-EFGH" aria-label="Code from the app" style="flex:1 1 220px" autocapitalize="characters" spellcheck="false">
+      <button class="btn" id="codeBtn" type="submit">Open my profile</button>
+    </form>
+    <p class="err small" id="codeErr" hidden></p>
+    <p class="small muted">The code works once, for 15 minutes. You stay signed in on this page for 2 hours, then it closes by itself.</p>
+  </section>
+
+  <form class="card" id="profile" hidden autocomplete="off">
+    <div class="row" style="justify-content:space-between"><h2>Your profile</h2><button class="btn ghost" type="button" id="done">I’m done</button></div>
+    <label>Name<input id="f-name" maxlength="40" required placeholder="First and last name"></label>
+    <div class="grid2">
+      <label>Department<select id="f-dept"></select></label>
+      <label>Availability<select id="f-availability"></select></label>
+    </div>
+    <div class="grid2">
+      <label>Available from<input id="f-avail_from" type="date"></label>
+      <label>Booked through<input id="f-booked_until" type="date"></label>
+    </div>
+    <p class="small muted" style="margin-top:-6px">Fill in a date only for “Available from a date” or “Booked.”</p>
+    <label>Positions<input id="f-positions" maxlength="120" placeholder="2nd AC | Loader | Camera PA"></label>
+    <label>Stepping up to<input id="f-stepup" maxlength="120" placeholder="1st AC | Camera operator"></label>
+    <div class="grid2">
+      <label>City (home base)<input id="f-city" maxlength="60" list="places" placeholder="Albuquerque, NM"></label>
+      <label>Union or local<input id="f-union_local" maxlength="60" placeholder="IATSE Local 480, or Non-union"></label>
+    </div>
+    <div class="grid2">
+      <label>Work as a local within<select id="f-travel_miles"></select></label>
+      <label>New Mexico resident since<input id="f-nm_since" type="number" min="1900" placeholder="Year"></label>
+    </div>
+    <label>Short bio<textarea id="f-bio" maxlength="400" rows="4" placeholder="What you do, what you’ve worked on, what you’re great at."></textarea></label>
+    <div class="grid2">
+      <label>Email<input id="f-email" type="email" maxlength="120"></label>
+      <label>Phone<input id="f-phone" type="tel" maxlength="30"></label>
+    </div>
+    <div class="grid2">
+      <label>IMDb link<input id="f-imdb" maxlength="200" placeholder="imdb.com/name/nm…"></label>
+      <label>Website or reel<input id="f-website" maxlength="200" placeholder="yourname.com"></label>
+    </div>
+    <label class="check"><input id="f-public_contact" type="checkbox"><span>Show my email and phone to everyone, including the public web directory. Otherwise they’re shared only with a production whose hold you accept.</span></label>
+    <label class="check"><input id="f-listed" type="checkbox"><span><b>List me in the crew directory</b></span></label>
+    <div class="row"><button class="btn" id="save" type="submit">Save profile</button><span class="small" id="saveMsg"></span></div>
+    <p class="small muted">Certifications, your toolbox and badges are updated in the app.</p>
+  </form>
+
+  <section class="card" id="cal" hidden>
+    <h2>Your calendar</h2>
+    <div id="calBody"></div>
+  </section>
+</main>
+<footer>
+  <p>From the <a href="https://setreadyfoundation.org/" target="_blank" rel="noopener">Set Ready Foundation</a> · <a href="crew.html">Crew directory</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+</footer>
+<datalist id="places"></datalist>
+<script>
+const API="https://okquucijqhzljxwrjwyh.supabase.co/functions/v1/crew-edit";
+const DEPTS=[["camera","Camera"],["grip","Grip"],["electric","Electric"],["sound","Sound"],["production","Production / PA"],["art","Art & Set Dressing"],["data","Data / DIT"],["locations","Locations"],["wardrobe","Wardrobe"],["hmu","Hair & Makeup"],["transport","Transportation"],["post","Post"],["other","Other"]];
+const AVAIL=[["available","Available"],["from","Available from a date"],["hold","On hold"],["booked","Booked"],["not_looking","Not looking"]];
+const TRAVEL=[[10,"10 miles"],[25,"25 miles"],[50,"50 miles"],[60,"60 miles"],[100,"100 miles"],[200,"200 miles"],[400,"Anywhere in New Mexico"]];
+const PLACES=["Albuquerque, NM","Santa Fe, NM","Las Cruces, NM","Rio Rancho, NM","Bernalillo, NM","Corrales, NM","Placitas, NM","Los Lunas, NM","Belen, NM","Edgewood, NM","Moriarty, NM","Madrid, NM","Española, NM","Los Alamos, NM","Abiquiú, NM","Taos, NM","Pecos, NM","Las Vegas, NM","Chama, NM","Cuba, NM","Farmington, NM","Aztec, NM","Shiprock, NM","Gallup, NM","Grants, NM","Socorro, NM","Truth or Consequences, NM","Silver City, NM","Deming, NM","Mesilla, NM","Anthony, NM","Sunland Park, NM","Alamogordo, NM","Ruidoso, NM","Roswell, NM","Artesia, NM","Carlsbad, NM","Hobbs, NM","Lovington, NM","Clovis, NM","Portales, NM","Tucumcari, NM","Santa Rosa, NM","Raton, NM","El Paso, TX","Durango, CO"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const opt=(L,sel)=>L.map(([v,n])=>`<option value="${esc(v)}"${String(v)===String(sel)?" selected":""}>${esc(n)}</option>`).join("");
+$("places").innerHTML=PLACES.map(p=>`<option value="${esc(p)}">`).join("");
+$("f-nm_since").max=new Date().getFullYear();
+let session=null, cal=null, calBusy=false, calErr="";
+try{session=sessionStorage.getItem("sr_edit")}catch(_){}
+
+async function call(action,extra){
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,session,...extra})});
+  let j={}; try{j=await r.json()}catch(_){}
+  if(!r.ok){const e=new Error(j.error||"Couldn’t reach Set Ready. Check your connection.");e.status=r.status;throw e}
+  return j;
+}
+function endSession(msg){
+  session=null; try{sessionStorage.removeItem("sr_edit")}catch(_){}
+  $("profile").hidden=true; $("cal").hidden=true; $("start").hidden=false;
+  if(msg){$("codeErr").textContent=msg;$("codeErr").hidden=false}
+}
+function show(data){
+  const p=data.profile||{listed:true,availability:"available",travel_miles:60};
+  $("start").hidden=true; $("profile").hidden=false; $("cal").hidden=false;
+  $("f-dept").innerHTML=`<option value="">Choose</option>`+opt(DEPTS,p.dept);
+  $("f-availability").innerHTML=opt(AVAIL,AVAIL.some(a=>a[0]===p.availability)?p.availability:"available");
+  $("f-travel_miles").innerHTML=opt(TRAVEL,p.travel_miles??60);
+  for(const k of ["name","positions","stepup","city","union_local","bio","email","phone","imdb","website","avail_from","booked_until","nm_since"]) $("f-"+k).value=p[k]??"";
+  $("f-listed").checked=p.listed!==false; $("f-public_contact").checked=!!p.public_contact;
+  if(!data.profile) $("saveMsg").innerHTML=`<span class="muted">You don’t have a profile yet. Fill it in and save to list yourself.</span>`;
+  cal=data.calendar||null; drawCal();
+}
+const md=s=>new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)).toLocaleString("en-US",{month:"short",day:"numeric"});
+function ranges(days){
+  const out=[]; let a=null,b=null;
+  const next=d=>{const x=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)+1);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+  for(const d of days){if(b&&next(b)===d){b=d;continue}if(a)out.push([a,b]);a=b=d}
+  if(a)out.push([a,b]);
+  return out.map(([x,y])=>x===y?md(x):x.slice(0,7)===y.slice(0,7)?md(x)+"–"+(+y.slice(8)):md(x)+"–"+md(y)).join(", ");
+}
+function drawCal(){
+  const c=cal||{on:false}, today=new Date().toISOString().slice(0,10), fb=(c.busy_days||[]).filter(d=>d>=today);
+  const err=calErr||c.error; const errHTML=err?`<p class="err small">${esc(err)}</p>`:"";
+  if(c.on){
+    $("calBody").innerHTML=`<p>Connected${c.host?" ("+esc(c.host)+")":""}.${c.synced_at?" Checked "+esc(new Date(c.synced_at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))+".":""}</p>
+      <p>${fb.length?`<b>Busy:</b> ${esc(ranges(fb))}`:"No busy days in the next 4 months."}</p>${errHTML}
+      <p class="small muted">Productions see only these dates, never what the events are. A day with an all-day event or 4 or more hours booked counts as busy.</p>
+      <div class="row"><button class="btn" data-cal="sync" ${calBusy?"disabled":""}>${calBusy?"Checking…":"Check now"}</button><button class="btn ghost" data-cal="off" ${calBusy?"disabled":""}>Disconnect</button></div>`;
+  }else{
+    $("calBody").innerHTML=`<p>Connect your calendar and productions see the days you’re already busy, right on your profile. Only the dates are shared, never what the events are.</p>
+      <label>Private calendar link<input id="calUrl" type="url" maxlength="600" placeholder="https://calendar.google.com/calendar/ical/…/basic.ics"></label>${errHTML}
+      <div class="row"><button class="btn" data-cal="set" ${calBusy?"disabled":""}>${calBusy?"Connecting…":"Connect calendar"}</button></div>
+      <details class="small"><summary>Where do I find the private link?</summary>
+        <p><b>Google Calendar:</b> Settings › click your calendar on the left › Integrate calendar › copy <b>Secret address in iCal format</b>.</p>
+        <p><b>Outlook:</b> Settings › Calendar › Shared calendars › Publish a calendar › choose “Can view when I’m busy” › Publish › copy the <b>ICS</b> link.</p>
+        <p><b>iCloud:</b> in Calendar on a Mac, right-click your calendar › Share Calendar › check Public Calendar › copy the link. Anyone with that link can see the calendar, so only use it if that’s OK with you.</p>
+      </details>`;
+  }
+}
+$("cal").addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-cal]"); if(!b||calBusy) return;
+  const k=b.dataset.cal; calErr="";
+  let url=null;
+  if(k==="set"){url=($("calUrl").value||"").trim();if(!url){calErr="Paste your calendar’s private link first.";drawCal();return}}
+  if(k==="off") url="";
+  calBusy=true; drawCal();
+  try{cal=await call(k==="sync"?"cal_sync":"cal_set",url===null?{}:{url})}
+  catch(err){if(err.status===401)return endSession(err.message);calErr=err.message}
+  calBusy=false; drawCal();
+});
+$("codeForm").addEventListener("submit",async e=>{
+  e.preventDefault(); $("codeErr").hidden=true;
+  const code=$("code").value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(code.length!==8){$("codeErr").textContent="Type the 8-letter code from the app.";$("codeErr").hidden=false;return}
+  $("codeBtn").disabled=true;
+  try{session=null;const d=await call("open",{code});session=d.session;try{sessionStorage.setItem("sr_edit",session)}catch(_){}show(d)}
+  catch(err){$("codeErr").textContent=err.message;$("codeErr").hidden=false}
+  $("codeBtn").disabled=false;
+});
+$("profile").addEventListener("submit",async e=>{
+  e.preventDefault(); const m=$("saveMsg"); m.textContent="";
+  const row={};
+  for(const k of ["name","dept","positions","stepup","city","union_local","bio","email","phone","imdb","website","availability","avail_from","booked_until","travel_miles","nm_since"]) row[k]=$("f-"+k).value.trim();
+  row.listed=$("f-listed").checked; row.public_contact=$("f-public_contact").checked;
+  $("save").disabled=true;
+  try{const d=await call("save",{row});show(d);m.innerHTML=`<span class="ok">Saved. ${row.listed?"You’re in the crew directory.":"You’re not listed."}</span>`}
+  catch(err){if(err.status===401)return endSession(err.message);m.innerHTML=`<span class="err">${esc(err.message)}</span>`}
+  $("save").disabled=false;
+});
+$("done").addEventListener("click",()=>endSession(""));
+if(session) call("get",{}).then(show,()=>endSession(""));
+</script>
+</body>
+</html>
