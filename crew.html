@@ -84,7 +84,7 @@ footer{max-width:880px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 </footer>
 <script>
 const API="https://okquucijqhzljxwrjwyh.supabase.co/functions/v1/crew-directory";
-const DEPTS=[["camera","Camera"],["grip","Grip"],["electric","Electric"],["sound","Sound"],["production","Production / PA"],["art","Art & Set Dressing"],["data","Data / DIT"],["locations","Locations"],["wardrobe","Wardrobe"],["hmu","Hair & Makeup"],["transport","Transportation"],["post","Post"],["other","Other"]];
+const DEPTS=[["camera","Camera"],["grip","Grip"],["electric","Electric"],["sound","Sound"],["data","Data / DIT"],["video","Video Assist / Playback"],["production","Production / PA"],["ad","Assistant Directors"],["script","Script Supervisor"],["office","Production Office & Accounting"],["locations","Locations"],["casting","Casting"],["art","Art Department"],["setdec","Set Decoration"],["props","Props"],["construction","Construction"],["paint","Paint"],["greens","Greens"],["sfx","Special Effects"],["stunts","Stunts"],["wardrobe","Wardrobe"],["hmu","Hair & Makeup"],["transport","Transportation"],["craft","Craft Service & Catering"],["medic","Set Medic / Safety"],["animals","Animal Wrangling"],["stills","Still Photography & EPK"],["vfx","VFX"],["post","Post"],["other","Other"]];
 // Live availability, kept current by each member's weekly check-in and by official productions.
 const pad=n=>String(n).padStart(2,"0"), today=(d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()))(new Date());
 const md=s=>new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)).toLocaleString("en-US",{month:"short",day:"numeric"});
