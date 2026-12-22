@@ -46,6 +46,7 @@ input{font:inherit;width:100%;padding:12px 13px;border-radius:10px;border:1px so
 .pill{font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .pill.done{background:var(--good-soft);color:var(--good);border-color:transparent}
 .pill.open{background:var(--accent-soft);color:var(--accent-ink);border-color:transparent}
+.pill.union{background:#F0EAFB;color:#6B3FC4;border-color:transparent;font-weight:700}
 .body{display:flex;flex-direction:column;gap:10px;padding-left:58px;min-width:0}
 .body p{margin:0;overflow-wrap:anywhere}
 .eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0}
@@ -105,6 +106,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dn=id=>(DEPTS.find(d=>d[0]===id)||[0,""])[1];
 const ini=n=>String(n||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"?";
+const isUnion=r=>/local|iatse|teamster|dga|directors guild|sag/i.test(r.union_local||"")&&!/non/i.test(r.union_local||""); // union members show first
 const cert=r=>(+r.modules_done||0)>=8||(r.badges||[]).includes("Set Ready Certified");
 function safeUrl(u){u=String(u||"").trim();if(!u)return "";if(!/^https?:\/\//i.test(u))u="https://"+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&x.hostname.includes(".")?x.href:""}catch(_){return ""}}
 function matches(){
@@ -114,13 +116,13 @@ function matches(){
     if(st.f.avail&&!status(r).free) return false;
     if(st.f.cert&&!cert(r)) return false;
     if(st.f.ver&&!r.verified) return false;
-    const hay=[r.name,r.positions,dn(r.dept),r.city,r.union_local,r.bio,...(r.badges||[]),...(r.gear||[]).flat(),r.verified?"verified":"",cert(r)?"certified set ready":""].join(" ").toLowerCase();
+    const hay=[r.name,r.positions,dn(r.dept),r.city,r.union_local,r.bio,...(r.badges||[]),...(r.gear||[]).flat(),r.verified?"verified":"",cert(r)?"certified set ready":"",isUnion(r)?"union":""].join(" ").toLowerCase();
     return toks.every(t=>hay.includes(t));
-  }).map(r=>({r,t:status(r)})).sort((a,b)=>(a.t.rank-b.t.rank)||((a.t.conf??999)-(b.t.conf??999))||(b.r.verified-a.r.verified)).map(x=>x.r);
+  }).map(r=>({r,t:status(r)})).sort((a,b)=>(a.t.rank-b.t.rank)||(isUnion(b.r)-isUnion(a.r))||((a.t.conf??999)-(b.t.conf??999))||(b.r.verified-a.r.verified)).map(x=>x.r);
 }
 function card(r){
   const open=st.open===r.id, t=status(r), gear=r.gear||[], badges=r.badges||[];
-  const meta=[dn(r.dept),r.city,r.union_local].filter(Boolean).map(esc).join(" · ");
+  const meta=[dn(r.dept),r.city,isUnion(r)?"":r.union_local].filter(Boolean).map(esc).join(" · ");
   let body="";
   if(open){
     const by={}; gear.forEach(([d,n])=>{(by[d]=by[d]||[]).push(n)});
@@ -137,7 +139,7 @@ function card(r){
   return `<div class="crew"><button class="head" data-open="${esc(r.id)}" aria-expanded="${open}"><span class="av" aria-hidden="true">${esc(ini(r.name))}</span>
     <span class="g"><span class="nm">${esc(r.name)}${r.verified?`<span class="vchk" title="Set Ready Verified">✓</span>`:""}</span>
     ${r.positions?`<span class="pos">${esc(r.positions)}</span>`:""}${meta?`<span class="small muted">${meta}</span>`:""}
-    <span class="tags"><span class="pill ${t.cls}">${esc(t.label)}</span>${confText(t)?`<span class="small muted">${confText(t)}</span>`:""}${cert(r)?`<span class="pill open">Set Ready Certified</span>`:""}${badges.length?`<span class="small muted">${badges.length} badge${badges.length===1?"":"s"}</span>`:""}${gear.length?`<span class="small muted">${gear.length} tools</span>`:""}</span></span></button>${body}</div>`;
+    <span class="tags">${isUnion(r)?`<span class="pill union">${esc(r.union_local)}</span>`:""}<span class="pill ${t.cls}">${esc(t.label)}</span>${confText(t)?`<span class="small muted">${confText(t)}</span>`:""}${cert(r)?`<span class="pill open">Set Ready Certified</span>`:""}${badges.length?`<span class="small muted">${badges.length} badge${badges.length===1?"":"s"}</span>`:""}${gear.length?`<span class="small muted">${gear.length} tools</span>`:""}</span></span></button>${body}</div>`;
 }
 function render(){
   if(st.err){$("#out").innerHTML=`<p class="muted small">Couldn’t load the directory right now. Refresh to try again.</p>`;return}
